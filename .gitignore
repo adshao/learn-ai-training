@@ -1,0 +1,32 @@
+## OS files
+.DS_Store
+Thumbs.db
+
+## Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+## Environment and secrets
+.env
+.env.*
+!.env.example
+
+## Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+## Node/cache artifacts for optional experiments
+node_modules/
+.cache/
+dist/
+build/
+
+## Logs
+*.log
