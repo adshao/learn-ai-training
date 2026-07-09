@@ -20,4 +20,5 @@ Use the Hugging Face stack for a minimal post-training experiment. The priority 
 
 ## Deliverable
 
-- `projects/post-training-mini-lab/reports/post-training-mini-lab.md`
+- `projects/post-training-mini-lab/reports/sft-lora.md`
+- `projects/post-training-mini-lab/reports/dpo.md`

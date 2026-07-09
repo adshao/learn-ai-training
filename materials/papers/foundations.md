@@ -1,5 +1,7 @@
 # Foundation Papers
 
+Last verified: 2026-07.
+
 ## Core
 
 ### Attention Is All You Need

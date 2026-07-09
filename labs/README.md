@@ -1,6 +1,6 @@
 # Labs
 
-This directory contains hands-on labs for the roadmap. Each lab should produce an experiment note under `progress/project-notes/`.
+This directory contains hands-on labs for the roadmap. Each lab should produce an experiment note under `progress/project-notes/` or a report in the matching `projects/` directory, as listed in the lab's `Deliverable` section.
 
 ## Core Labs
 

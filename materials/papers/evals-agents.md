@@ -1,5 +1,7 @@
 # Evals and Agent Papers
 
+Last verified: 2026-07.
+
 ## Core
 
 ### Holistic Evaluation of Language Models

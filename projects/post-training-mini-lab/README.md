@@ -9,7 +9,7 @@ Run or design minimal SFT, LoRA, preference data, and DPO/GRPO experiments.
 - `reports/hf-stack.md`
 - `reports/sft-lora.md`
 - `reports/dpo.md`
-- `reports/post-training-mini-lab.md`
+- `reports/post-training-mini-lab.md` (optional phase summary)
 
 ## Questions
 

@@ -50,6 +50,14 @@ Files under `progress/` and `docs/career/` are learner-owned workspaces. They in
 
 If a fork is public, review these workspace files before pushing personal notes, application details, or private progress.
 
+## Getting Your Own Copy
+
+Prefer GitHub's "Use this template" over a fork. Once you start writing into `progress/` and `docs/career/`, a fork can no longer merge upstream cleanly: the upstream versions of those files are blank templates, so every curriculum update conflicts with your notes.
+
+- Template copy (recommended): your history starts clean, your notes never conflict, and the copy can be private.
+- To pull later curriculum updates into a template copy, fetch the upstream repository and check out only the curriculum directories, which learners are not expected to edit: `git fetch upstream && git checkout upstream/main -- roadmap weeks materials labs templates`.
+- If you do fork, keep personal writing strictly inside `progress/` and `docs/career/`, and expect to resolve conflicts there when merging upstream.
+
 ## AI Agent Workflow
 
 This repository is designed to work well with Codex or another AI coding agent. The agent acts as the interactive layer, while the repository remains the durable text store.
@@ -107,6 +115,7 @@ Resources are organized by learning use, not as a flat link dump:
 - `official-docs`: official documentation for tools, frameworks, and platforms.
 - `datasets-and-benchmarks`: datasets and evaluation benchmarks.
 - `tools`: training, eval, serving, and observability tools.
+- `compute`: hardware tiers, GPU rental options, costs, and per-phase downgrade paths.
 - `career`: role keywords, interview topics, and portfolio positioning.
 
 Add new papers under [materials/papers/](materials/papers/) first, then reference them from the relevant week. Do not turn the README into a paper dump.

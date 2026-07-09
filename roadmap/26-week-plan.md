@@ -18,6 +18,16 @@ Each week should produce:
 - One weekly review.
 - One git commit.
 
+## Pacing
+
+The default rhythm assumes 17-27 hours per week. If you have less time, stretch the calendar instead of skipping artifacts:
+
+- Around 10 hours per week: give each plan week two calendar weeks (a 52-week route). Keep every `Build` and `Write` item; cut optional materials first.
+- Around 5 hours per week: keep Phases 1 and 3 at full depth, and take Phases 2, 4, and 5 at reading-plus-design depth using the downgrade paths in `materials/compute.md`.
+- If a week ends unfinished, carry the deliverable into the next week rather than marking it complete. The checklist should reflect artifacts that exist, not time that passed.
+
+Hardware requirements and per-phase fallbacks are documented in [materials/compute.md](../materials/compute.md).
+
 ## Phase 1: Karpathy-Style Training Foundations
 
 ### Week 1: micrograd and Backprop
@@ -48,13 +58,13 @@ Each week should produce:
 
 - Daily plan: [week-05.md](../weeks/week-05.md)
 - Focus: tokenizer, pretraining data, base training, evaluation.
-- Deliverable: `progress/project-notes/nanochat-pipeline-1.md`
+- Deliverable: pipeline I sections of `progress/project-notes/nanochat-pipeline.md`, plus one scaling paper note.
 
 ### Week 6: nanochat Pipeline II
 
 - Daily plan: [week-06.md](../weeks/week-06.md)
 - Focus: SFT, RL, inference, benchmark, scaling notes.
-- Deliverable: `progress/project-notes/nanochat-pipeline-2.md`
+- Deliverable: completed `progress/project-notes/nanochat-pipeline.md` and `docs/career/training-foundations-summary.md`
 
 ## Phase 2: Post-training and Hugging Face Tooling
 

@@ -7,6 +7,8 @@ Each file represents one week, with five study days. Every day follows the same 
 3. `Write`: the Markdown evidence to leave behind.
 4. `Check`: the self-check for the day.
 
+Weeks in later phases are intentionally less prescriptive than Phase 1. By the capstone weeks, learners have diverged in projects and hardware, so those plans describe the shape of the work and leave the specifics to your own project briefs and notes.
+
 ## Index
 
 - [Week 01: micrograd and Backprop](week-01.md)

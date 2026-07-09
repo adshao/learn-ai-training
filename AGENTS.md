@@ -97,7 +97,8 @@ git commit -m "week NN day M progress"
 
 ## Writing Rules
 
-- All repository documents and learning materials must be in English.
+- All documents intended for the public upstream repository (roadmap, weeks, materials, labs, projects, templates, docs) must be in English.
+- Learner-owned workspace files under `progress/` and `docs/career/` may be written in whatever language the learner prefers; match the learner's language when writing notes there.
 - Keep files Markdown-first and text-first.
 - Use primary sources when adding technical resources.
 - Include links for external materials.

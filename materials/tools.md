@@ -1,5 +1,7 @@
 # Tools
 
+Last verified: 2026-07.
+
 ## Training
 
 - PyTorch: core tensor/autograd/training framework.

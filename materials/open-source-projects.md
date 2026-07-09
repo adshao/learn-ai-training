@@ -1,5 +1,7 @@
 # Open Source Projects
 
+Last verified: 2026-07.
+
 ## Karpathy Training Projects
 
 ### micrograd

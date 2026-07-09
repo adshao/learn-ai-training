@@ -1,0 +1,32 @@
+name: Link Check
+
+# Optional automation: checks Markdown links so stale resources are caught early.
+# It does not add any required script or runtime to the learning workflow.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "**/*.md"
+  schedule:
+    # First day of each month, 06:00 UTC.
+    - cron: "0 6 1 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  linkcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Markdown links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # 403/429 are usually rate limits or bot walls, not dead links.
+          args: >-
+            --no-progress
+            --accept "200..=299,403,429"
+            --exclude-path progress
+            --exclude-path docs/career
+            "./**/*.md"
+          fail: true

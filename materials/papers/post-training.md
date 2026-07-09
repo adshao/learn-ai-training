@@ -1,5 +1,7 @@
 # Post-training Papers
 
+Last verified: 2026-07.
+
 ## Core
 
 ### Deep Reinforcement Learning from Human Preferences

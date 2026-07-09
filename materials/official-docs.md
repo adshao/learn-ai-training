@@ -1,5 +1,7 @@
 # Official Docs
 
+Last verified: 2026-07.
+
 ## Core Frameworks
 
 ### PyTorch

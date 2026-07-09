@@ -1,5 +1,7 @@
 # Career Materials
 
+Last verified: 2026-07.
+
 ## Target Role Keywords
 
 - LLM Evals Engineer

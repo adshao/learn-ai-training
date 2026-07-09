@@ -35,6 +35,6 @@ Understand the main nanochat path for tokenization, pretraining data, base train
 ## Day 5
 
 - Materials: scaling laws or Chinchilla in `materials/papers/foundations.md`.
-- Build: finish the nanochat pipeline I note.
+- Build: draft the pipeline I sections of `progress/project-notes/nanochat-pipeline.md`.
 - Write: `progress/paper-notes/scaling-laws.md` or `progress/paper-notes/chinchilla.md`, plus `progress/weekly-reviews/week-05.md`.
 - Check: explain compute/data/model size tradeoffs.

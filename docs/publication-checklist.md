@@ -34,3 +34,12 @@ Re-run this checklist before each public release or major documentation update.
 - [x] No tracked `.js`, `.py`, `.json`, `.html`, `.css`, or service files remain.
 - [x] Markdown links for top-level navigation work.
 - [x] Old local app references are removed.
+
+## Maintenance Cadence
+
+Re-check quarterly, not only at release time:
+
+- [ ] External links pass the link-check workflow (or an agent audit using the README audit prompt).
+- [ ] `Last verified` dates in `materials/` files are updated after each audit.
+- [ ] Deliverable paths agree across `roadmap/26-week-plan.md`, `weeks/week-NN.md`, `labs/*.md`, and `progress/checklist.md`.
+- [ ] Resources made obsolete by tooling or model changes are replaced or marked `Watch`.

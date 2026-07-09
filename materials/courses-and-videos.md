@@ -1,5 +1,7 @@
 # Courses and Videos
 
+Last verified: 2026-07.
+
 ## Core: Karpathy Route
 
 ### Neural Networks: Zero to Hero

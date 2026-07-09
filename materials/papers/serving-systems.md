@@ -1,5 +1,7 @@
 # Serving Systems Papers
 
+Last verified: 2026-07.
+
 ## Core
 
 ### Efficient Memory Management for Large Language Model Serving with PagedAttention
