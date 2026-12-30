@@ -1,40 +1,36 @@
-# Week 08: SFT and LoRA
+# Week 08 · Count language models
 
-## Outcome
+How much history does prediction need?
 
-Complete a minimal SFT/LoRA experiment and understand instruction data plus parameter-efficient fine-tuning.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `04-language-models/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: PEFT LoRA docs; TRL SFT docs.
-- Build: prepare a small instruction dataset.
-- Write: record the input/response schema.
-- Check: explain what SFT learns.
+Split whole strings before counting. Hand-count transitions for ab and aa with start and end symbols.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: LoRA/QLoRA overview.
-- Build: run or design a LoRA fine-tuning experiment.
-- Write: record trainable parameters, memory, and time.
-- Check: explain why LoRA saves resources.
+Normalize a seen row and an unseen row. Explain what happens at zero smoothing.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: evaluation references for fine-tuned models.
-- Build: compare base model and SFT model outputs.
-- Write: record changes across 10 examples.
-- Check: include regressions, not only good examples.
+Apply the product rule to $p(x_{1:T})=\prod_t p(x_t\mid x_{<t})$. A bigram keeps only the last symbol. Adding $\alpha$ to each count yields denominator $c_i+\alpha V$.
 
-## Day 4
+</details>
 
-- Materials: model cards and dataset cards.
-- Build: write a dataset note for the experiment data.
-- Write: record data bias and quality risks.
-- Check: explain the limits of small-data SFT.
+Reading for this unit — [makemore](../advanced/v1/materials/courses-and-videos.md) · compare token batches and loss conventions.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: Week 08 notes.
-- Build: complete the SFT portion of `labs/06-post-training-mini-lab.md`.
-- Write: `projects/post-training-mini-lab/reports/sft-lora.md` and `progress/weekly-reviews/week-08.md`.
-- Check: explain SFT and LoRA in interview style.
+Write a character codec, count table and seeded sampler with an end token and length cap. Check every row sum.
+
+## Day 4 · Test a prediction
+
+Compare unigram and bigram validation nats per target with the same alphabet and smoothing. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Give two histories the model must treat identically and design a sequence where that hurts.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

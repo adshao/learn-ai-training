@@ -1,40 +1,36 @@
-# Week 01: micrograd and Backprop
+# Week 01 · Vectors and linear maps
 
-## Outcome
+Why do two weight vectors give the same score?
 
-Understand and explain the core autograd mechanism in micrograd. Produce one backpropagation note.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `01-mathematics/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: first half of the micrograd video in `materials/courses-and-videos.md`; micrograd entry in `materials/open-source-projects.md`.
-- Build: clone or read the micrograd README and locate the core fields of the `Value` class.
-- Write: record `data`, `grad`, `_prev`, and `_backward` in `progress/project-notes/micrograd-backprop.md`.
-- Check: explain why a computation graph needs to keep parent nodes.
+Score (1,2) and (2,4) with weights (2,0) and (0,1). Explain each multiplication.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: micrograd video section on backpropagation.
-- Build: manually derive forward and backward values for a small expression.
-- Write: draw a Mermaid graph with value and gradient annotations.
-- Check: explain how the chain rule flows through the graph.
+Derive the output shape for three samples and two outputs. Find a nonzero invisible perturbation.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: micrograd tests and examples.
-- Build: write 5 gradient checks and compare them with PyTorch.
-- Write: document one gradient case that is easy to get wrong.
-- Check: explain why gradient accumulation is necessary.
+Expand $xw=\sum_j x_jw_j$. For rows $X_i$ stack the scores to get $y=Xw$. Linearity gives $\Delta y=X\Delta w$, so a perturbation in the null space is invisible.
 
-## Day 4
+</details>
 
-- Materials: micrograd demo notebook or example.
-- Build: train a small MLP and change hidden size or learning rate.
-- Write: record loss changes and one failed configuration.
-- Check: explain symptoms of learning rates that are too high or too low.
+Reading for this unit — Work through the numerical example from Day 1 with pencil and paper.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: review the week notes.
-- Build: update the completion state for `labs/01-micrograd-autograd.md`.
-- Write: copy `templates/weekly-review.md` to `progress/weekly-reviews/week-01.md`.
-- Check: explain autograd in five minutes to someone with programming foundations.
+Implement dot and matrix multiplication with loops. Reject ragged inputs and check a rectangular case against NumPy.
+
+## Day 4 · Test a prediction
+
+Replace only the second row by (2,3). Measure the largest score difference before and after. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Give a third input that distinguishes the weights. Explain why adding more proportional rows cannot help.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

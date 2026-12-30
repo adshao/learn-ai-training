@@ -1,40 +1,36 @@
-# Week 21: Capstone Scope
+# Week 21 · Activation patching
 
-## Outcome
+Can restoring a state rescue a prediction?
 
-Freeze the capstone topic, scope, success criteria, and timeline.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `08-interpretability/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: `projects/README.md` capstone section.
-- Build: choose capstone scope.
-- Write: problem statement.
-- Check: scope can be completed in three weeks.
+Change one source symbol in a repeated prefix. Keep target, foil and positions fixed.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: eval, human feedback, and serving notes.
-- Build: define core user story and architecture.
-- Write: `projects/capstone-eval-feedback-pipeline/docs/brief.md`.
-- Check: avoid building a broad but shallow platform.
+Derive recovery from the two endpoints. Predeclare when to report only raw differences.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: project templates.
-- Build: define data schema and eval tasks.
-- Write: success metrics.
-- Check: at least one metric can be computed automatically.
+For clean, corrupted and patched gaps c, b and p, the recovered fraction is $(p-b)/(c-b)$. It equals zero at baseline and one at full recovery. Small denominators amplify noise.
 
-## Day 4
+</details>
 
-- Materials: risk notes.
-- Build: write risks and cuts.
-- Write: fallback plan.
-- Check: identify which features can be cut.
+Reading for this unit — [In-context Learning and Induction Heads](https://arxiv.org/abs/2209.11895) · separate pattern evidence from interventions.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: Week 21 notes.
-- Build: initialize the capstone README.
-- Write: `progress/weekly-reviews/week-21.md`.
-- Check: next week can start implementation directly.
+Cache clean activations and replace one position in a corrupted run. Check self-patching and full final-state restoration.
+
+## Day 4 · Test a prediction
+
+Compare candidate and irrelevant positions on fresh pairs. Include a shuffled donor control and raw gap changes. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Explain a recovery above one and specify the narrow causal claim supported by your intervention.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

@@ -1,40 +1,36 @@
-# Week 15: Agent Environments
+# Week 15 · Training and sampling
 
-## Outcome
+Does a better sample imply a better model?
 
-Design executable agent tasks and a grader lifecycle aligned with frontier evals and RL data work.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `06-mini-gpt/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: SWE-bench paper and repository.
-- Build: draw the issue -> patch -> test -> grade flow.
-- Write: `progress/paper-notes/swe-bench.md`.
-- Check: explain why real-repository tasks are hard.
+Freeze a document split and check that no training window crosses into validation.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: MLE-bench paper and repository.
-- Build: draw the ML engineering task lifecycle.
-- Write: `progress/paper-notes/mle-bench.md`.
-- Check: explain how benchmark environments differ from ordinary unit tests.
+Derive token-weighted loss for unequal batches and the temperature log odds rule.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: OSWorld and AgentBench overview.
-- Build: design a custom task schema.
-- Write: `projects/agent-environment-grader-suite/docs/task-schema.md`.
-- Check: the schema includes setup, permissions, success criteria, and cleanup.
+Perplexity is $\exp(\sum_t L_t/N)$ over N scored targets. Temperature replaces logits by $z/T$ so log odds between two tokens scale by $1/T$.
 
-## Day 4
+</details>
 
-- Materials: grader examples.
-- Build: write 5 small filesystem or coding-agent tasks.
-- Write: deterministic validators.
-- Check: every task can be checked automatically.
+Reading for this unit — [GPT walkthrough](../advanced/v1/materials/courses-and-videos.md) · audit shapes after your first run.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: reward hacking notes.
-- Build: design adversarial outputs for 2 tasks.
-- Write: `projects/agent-environment-grader-suite/reports/grader-quality.md` and `progress/weekly-reviews/week-15.md`.
-- Check: explain the relationship between environments and reward signals.
+Implement checkpoint resume with optimizer and RNG state, evaluation and sampling. Compare the next CPU step to uninterrupted training.
+
+## Day 4 · Test a prediction
+
+Sample at temperatures 0.6, 1 and 1.4 from one checkpoint. Compare repetition and entropy on fixed prefixes, keeping base validation loss separate. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Explain why per-token perplexities across different tokenizations can mislead. Propose a common denominator.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

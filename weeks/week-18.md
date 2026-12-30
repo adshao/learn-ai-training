@@ -1,40 +1,36 @@
-# Week 18: LMCache
+# Week 18 · Grouped keys and values
 
-## Outcome
+Which tensors grow during decoding?
 
-Understand how LMCache helps with KV cache reuse/offload for long-context, multi-turn, RAG, and agent workloads.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `07-modern-llm/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: LMCache docs overview.
-- Build: draw the relationship between LMCache and vLLM/SGLang.
-- Write: record the problem LMCache solves.
-- Check: explain why vLLM should be studied before LMCache.
+Draw the mapping from four query heads to two key/value heads.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: LMCache KV cache reuse docs.
-- Build: design shared-prefix and multi-turn scenarios.
-- Write: record cache hit rate, TTFT, and storage-layer metrics.
-- Check: the workload must show why caching matters.
+Derive the cache cost and the ratio to four independent key/value heads.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: LMCache offload/storage docs.
-- Build: draw GPU/CPU/local/remote storage layers.
-- Write: tradeoff table.
-- Check: explain speed, capacity, and complexity tradeoffs.
+For L layers, B streams, T tokens, G key/value heads, head width d and s bytes per element, cached keys and values occupy $2LBTGds$ bytes excluding allocation overhead.
 
-## Day 4
+</details>
 
-- Materials: RAG and agent long-context scenarios.
-- Build: design an agent/RAG benchmark.
-- Write: benchmark plan.
-- Check: consider cache invalidation and consistency; cache hits are not free.
+Reading for this unit — [GQA](https://arxiv.org/abs/2305.13245) · compare key sharing schemes.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: Week 18 notes.
-- Build: finish the LMCache report.
-- Write: `projects/serving-systems-lab/reports/lmcache.md` and `progress/weekly-reviews/week-18.md`.
-- Check: explain why LMCache matters for AI infrastructure work.
+Implement grouped projections and incremental decoding with rotary offsets. Compare every step against full-prefix logits of the same model.
+
+## Day 4 · Test a prediction
+
+Sweep G over 1, 2 and 4. Measure stored tensor bytes before expansion and maximum within-model logit error. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Diagnose an error appearing only after the first cached token. Separate memory savings from claims about quality.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

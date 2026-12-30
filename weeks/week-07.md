@@ -1,40 +1,36 @@
-# Week 07: HF Transformers, Datasets, Tokenizers
+# Week 07 · Optimization and generalization
 
-## Outcome
+Can training improve while predictions worsen?
 
-Learn the Hugging Face basics needed for post-training experiments.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `03-neural-networks/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: Transformers quickstart.
-- Build: load a small model and generate output.
-- Write: record tokenizer, model, and generation config.
-- Check: explain the relationship between weights, config, and tokenizer.
+Generate noisy sine samples with fixed train and validation indices. Draw a constant baseline.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: Datasets docs.
-- Build: load, map, filter, and split a small dataset.
-- Write: record the dataset schema.
-- Check: explain the tradeoff between streaming and local datasets.
+Derive the gain and choose rates that match long-run constant-gradient steps.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: Tokenizers docs.
-- Build: compare tokenization from two tokenizers on the same sentence.
-- Write: record how tokenization affects cost and errors.
-- Check: explain OOV behavior, BPE, and special tokens.
+For velocity $v_t=\mu v_{t-1}+g_t$, substitution gives $v_t=\sum_{k=0}^{t-1}\mu^k g_{t-k}$ from zero. Constant gradients approach gain $1/(1-\mu)$.
 
-## Day 4
+</details>
 
-- Materials: Trainer and training-arguments docs.
-- Build: run a minimal fine-tuning job or dry run.
-- Write: record training parameters and hardware limits.
-- Check: explain batch size, gradient accumulation, and eval steps.
+Reading for this unit — [Neural Networks Zero to Hero](../advanced/v1/materials/courses-and-videos.md) · compare training diagnostics.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: review `materials/official-docs.md`.
-- Build: initialize the `projects/post-training-mini-lab/` structure.
-- Write: `projects/post-training-mini-lab/reports/hf-stack.md` and `progress/weekly-reviews/week-07.md`.
-- Check: map the HF stack back to the from-scratch concepts from Weeks 1-6.
+Implement momentum and validation checkpoint selection for a small tanh regressor. Test zero momentum against SGD.
+
+## Day 4 · Test a prediction
+
+Compare zero and 0.9 momentum with matched gain and batch order. Plot train and validation curves. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Explain why the lowest validation score is optimistic after repeated selection. Specify a fresh test protocol.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

@@ -1,40 +1,36 @@
-# Week 06: nanochat Pipeline II
+# Week 06 · Nonlinear representations
 
-## Outcome
+What does depth buy on XOR?
 
-Understand nanochat SFT, RL, inference, benchmarking, and training-system design.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `03-neural-networks/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: nanochat SFT files.
-- Build: draw the base model -> SFT data and training path.
-- Write: explain the SFT training signal.
-- Check: distinguish pretraining from SFT.
+Plot the four binary XOR points. Try separating them with one line.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: nanochat RL files.
-- Build: identify where reward, rollout, and update logic appear.
-- Write: record RL terms that remain unclear.
-- Check: explain how the RL section relates to later TRL work.
+Prove the collapse and draw two parallel boundaries that isolate the positive points.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: nanochat inference, chat CLI, and KV cache code.
-- Build: draw the inference path.
-- Write: record generation parameters and latency sources.
-- Check: explain why training code and inference code optimize for different concerns.
+Two linear layers collapse since $(XW+b)V+c=X(WV)+(bV+c)$. A ReLU introduces boundaries where the slope changes. Within one region its Jacobian is a diagonal gate.
 
-## Day 4
+</details>
 
-- Materials: nanochat benchmarks, leaderboard, and guides.
-- Build: record a reproducible experiment plan even if local hardware cannot run it.
-- Write: create `progress/project-notes/nanochat-pipeline.md`.
-- Check: explain which results depend on hardware and which understanding does not.
+Reading for this unit — [Neural Networks Zero to Hero](../advanced/v1/materials/courses-and-videos.md) · compare training diagnostics.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: all Phase 1 notes.
-- Build: summarize Phase 1.
-- Write: `progress/weekly-reviews/week-06.md` and `docs/career/training-foundations-summary.md`.
-- Check: use specific files and experiments to show that training code was actually studied.
+Use your backward passes to train a two-hidden-unit tanh network. Check gradients before training.
+
+## Day 4 · Test a prediction
+
+Compare identity and tanh hidden layers across five paired seeds. Record success count and loss. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Sketch the learned hidden points for a success or failure and predict the effect of removing one unit.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

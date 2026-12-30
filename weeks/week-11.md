@@ -1,40 +1,36 @@
-# Week 11: Eval Design and Rubrics
+# Week 11 · Scaled dot-product attention
 
-## Outcome
+Why divide by the square root of width?
 
-Start building the LLM eval lab by defining tasks, rubrics, metrics, and a failure taxonomy.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `05-transformer/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: HELM paper or site.
-- Build: choose 3 eval task categories such as coding, reasoning, tool-use, or domain QA.
-- Write: record task-selection rationale.
-- Check: each task category must have observable success criteria.
+Hand-compute two scores and a weighted average with basis keys and equal queries.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: OpenAI Evals repository structure.
-- Build: define an eval sample schema.
-- Write: draft `projects/llm-eval-lab/docs/eval-design.md`.
-- Check: the schema must include input, expected behavior, grader hint, and metadata.
+Derive the variance, identifying where independence matters. Predict entropy as width grows.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: Model Cards and Data Statements.
-- Build: write 30-50 eval samples.
-- Write: record data sources and contamination risks.
-- Check: the sample set must not be only easy cases.
+With independent centered unit-variance components and independent q and k, each product has variance one. Adding d independent products gives variance d, so $q^Tk/\sqrt d$ has unit variance.
 
-## Day 4
+</details>
 
-- Materials: rubric design references.
-- Build: write rubrics for each task category.
-- Write: record ambiguity and revision rules.
-- Check: two reviewers should be able to score with rough agreement.
+Reading for this unit — [Attention Is All You Need](https://arxiv.org/abs/1706.03762) · trace section 3 and identify decoder-only changes.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: Week 11 notes.
-- Build: create the first failure taxonomy.
-- Write: `progress/weekly-reviews/week-11.md`.
-- Check: evals must be repeatable measurement, not just asking a model a few questions.
+Write single-head attention from matmul and stable softmax. Check identical values and row sums.
+
+## Day 4 · Test a prediction
+
+At widths 8, 64 and 256 compare scaled and raw scores using matched Gaussian draws. Log variance and mean row entropy. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Predict what breaks if q and k are the same vector. Separate diagonal scores in a new test.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

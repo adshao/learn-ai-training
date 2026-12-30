@@ -1,51 +1,7 @@
 # Contributing
 
-This project is a text-first AI training learning roadmap for people with programming foundations.
+Keep the course usable with a text editor and a private lab. Write public material in English. Preserve the 26 unit IDs and five daily tasks per unit. Update the [map](roadmap/26-week-plan.md) and [lab guide](materials/guide.md) when changing prerequisites or fixtures.
 
-## Scope
+Each unit needs a motivating question, a derivation with assumptions, an independent implementation, a controlled experiment and a transfer question. State the expected observable and how to detect failure. Prefer small CPU examples and primary sources linked beside the relevant task. Keep solutions out of the assessed implementation.
 
-Good contributions:
-
-- Add or update learning materials with clear `Use for` notes.
-- Add papers to the right `materials/papers/` category.
-- Improve weekly plans while keeping the 26-week structure readable.
-- Add small labs that produce concrete artifacts.
-- Improve templates, checklists, and public project hygiene.
-
-Out of scope:
-
-- Backend services.
-- Local web apps.
-- Databases for progress tracking.
-- Generated trackers or scripts required to use the roadmap.
-- Personal career assumptions tied to one learner.
-
-## Resource Rules
-
-Every resource should include:
-
-- Link.
-- Category.
-- Use for.
-- Suggested week or phase.
-- Priority: `Core`, `Reference`, `Optional`, or `Watch`.
-
-Prefer official docs, original papers, and primary repositories.
-
-## Writing Style
-
-- Write for a broad audience with programming foundations.
-- Avoid private or personal context.
-- Keep instructions actionable.
-- Prefer Markdown checklists and tables.
-- Every week should create an artifact: note, code, report, diagram, or benchmark.
-
-## File Organization
-
-- Weekly plans: `weeks/`
-- Roadmap: `roadmap/`
-- Materials: `materials/`
-- Papers: `materials/papers/`
-- Labs: `labs/`
-- Progress templates: `progress/` and `templates/`
-- Portfolio/career docs: `docs/`
+Check relative links and math rendering. Verify examples against a hand calculation. Keep personal data, credentials, training outputs and completed records out of contributions. The V1 archive is historical. Add new career, deployment and engineering extensions under [advanced](advanced/README.md).

@@ -1,40 +1,36 @@
-# Week 17: vLLM Serving Benchmark
+# Week 17 · Rotary position embeddings
 
-## Outcome
+Where does relative distance enter a score?
 
-Design or run a vLLM benchmark and record throughput, latency, cost, and limits.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `07-modern-llm/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: vLLM installation and serving docs.
-- Build: choose local, remote GPU, or design-only benchmark mode.
-- Write: hardware and model selection notes.
-- Check: do not hide hardware limits.
+Rotate basis vectors by a quarter turn. Label query and key positions.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: vLLM OpenAI-compatible server docs.
-- Build: run or design a basic serving test.
-- Write: request and response examples.
-- Check: experiment commands are reproducible.
+Multiply the two rotation matrices by hand. Show norm preservation.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: benchmark docs and examples.
-- Build: measure or plan TTFT, TPOT, and throughput.
-- Write: benchmark table.
-- Check: metric definitions are consistent.
+Rotate each coordinate pair by $m\theta$. Orthogonality and angle addition give $(R_mq)^T(R_nk)=q^TR_{n-m}k$. Each pair may use a different frequency.
 
-## Day 4
+</details>
 
-- Materials: prefix caching and batching docs.
-- Build: compare short requests, long-context requests, and shared-prefix workloads.
-- Write: record expected and actual differences.
-- Check: explain why workload shape changes results.
+Reading for this unit — [RoFormer](https://arxiv.org/abs/2104.09864) · reconstruct the relative rotation.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: Week 17 notes.
-- Build: finish the vLLM benchmark report.
-- Write: `projects/serving-systems-lab/reports/vllm-benchmark.md` and `progress/weekly-reviews/week-17.md`.
-- Check: the report can support a serving-systems interview.
+Implement pairwise rotations on queries and keys. Remove additive positions. Check zero offset and odd width handling.
+
+## Day 4 · Test a prediction
+
+Shift all position IDs by the same amount with fixed tokens. Compare score drift for rotary and learned additive positions. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Explain why shift invariance alone says little about performance on longer sequences.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

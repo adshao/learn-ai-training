@@ -1,40 +1,36 @@
-# Week 14: Human Feedback Workflow
+# Week 14 · A tiny decoder
 
-## Outcome
+What must work before a long training run?
 
-Design preference data and reviewer workflow. Understand human data infrastructure as an engineering problem.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `06-mini-gpt/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: HH-RLHF dataset; OpenAssistant dataset.
-- Build: compare the schemas of the two datasets.
-- Write: record input, response, preference, and review metadata.
-- Check: explain why reviewer identity and task status matter.
+Choose a tiny configuration and write a parameter budget including learned positions and norms.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: InstructGPT data collection section.
-- Build: design a preference schema.
-- Write: `projects/human-feedback-workflow/docs/preference-schema.md`.
-- Check: the schema can be exported as JSONL.
+Reconcile every term against named tensors. Count shared storage once.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: rubric and annotation guideline references.
-- Build: write reviewer guidelines for 3 task types.
-- Write: record ambiguous cases.
-- Check: the guidelines should reduce subjective ambiguity.
+Token embeddings contribute $VC$ weights. With bias-free projections attention contributes $4C^2$ and a width-4C MLP adds $8C^2$ per block. A tied readout reuses the embedding matrix.
 
-## Day 4
+</details>
 
-- Materials: data quality references.
-- Build: design review queue, double review, escalation, and reject reason states.
-- Write: review workflow diagram.
-- Check: explain how low-quality annotation can harm training.
+Reading for this unit — [GPT walkthrough](../advanced/v1/materials/courses-and-videos.md) · audit shapes after your first run.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: Week 14 notes.
-- Build: prepare 30 preference examples.
-- Write: `progress/weekly-reviews/week-14.md`.
-- Check: explain human feedback as a system, not just manual scoring.
+Assemble your blocks into a decoder. Overfit one fixed batch with distinct prefixes and verify causal invariance.
+
+## Day 4 · Test a prediction
+
+Compare tied and untied readouts at fixed width. Record unique parameters and steps to a preset training loss cap. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Explain why contradictory targets for an identical prefix prevent zero loss. Build a failing fixture.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

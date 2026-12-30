@@ -1,40 +1,36 @@
-# Week 03: GPT From Scratch
+# Week 03 · Probability and surprise
 
-## Outcome
+Why does a confident mistake cost so much?
 
-Implement a minimal GPT and understand causal self-attention and Transformer blocks.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `01-mathematics/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: GPT from scratch video up to the attention section.
-- Build: implement a bigram baseline.
-- Write: record tokenization, batching, and loss.
-- Check: explain next-token prediction.
+Count outcomes in AAAB. Compare probability of this ordered string under two coins.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: GPT from scratch self-attention section; abstract of `Attention Is All You Need`.
-- Build: implement single-head causal self-attention.
-- Write: explain why a causal mask is required.
-- Check: explain the roles of Q, K, and V.
+Use the log product rule, then differentiate the binary loss under $p_B=1-p_A$ to locate its minimum.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: GPT from scratch sections on multi-head attention and blocks.
-- Build: implement multi-head attention, feed-forward layers, residual connections, and layernorm.
-- Write: draw a Transformer block.
-- Check: explain why residual connections and layernorm help training.
+For independent draws with counts $c_i$, likelihood is $\prod_i p_i^{c_i}$. Taking negative logs and dividing by $N$ gives $H(q,p)=-\sum_i q_i\log p_i$ with $q_i=c_i/N$.
 
-## Day 4
+</details>
 
-- Materials: GPT from scratch generation section.
-- Build: train the small model and generate samples.
-- Write: record loss, generated samples, and obvious failures.
-- Check: explain how temperature or sampling affects output.
+Reading for this unit — Work through the numerical example from Day 1 with pencil and paper.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: `Attention Is All You Need` in `materials/papers/foundations.md`.
-- Build: finish `labs/03-gpt-from-scratch.md`.
-- Write: `progress/paper-notes/attention-is-all-you-need.md` and `progress/weekly-reviews/week-03.md`.
-- Check: explain a Transformer using the implementation.
+Implement mean negative log likelihood in nats. Test an impossible observed event and an absent class.
+
+## Day 4 · Test a prediction
+
+Sweep predicted A probability through 0.5, 0.75, 0.99. Compare accuracy and loss on AAAB. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Construct two forecasts with equal accuracy but reversed loss ranking after a distribution shift.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

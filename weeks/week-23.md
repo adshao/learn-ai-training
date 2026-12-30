@@ -1,40 +1,36 @@
-# Week 23: Capstone Feedback and Failure Analysis
+# Week 23 · Low-rank adaptation
 
-## Outcome
+How much can a frozen layer change?
 
-Add human feedback, grader QA, failure taxonomy, and model behavior analysis.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `09-post-training/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: human feedback workflow notes.
-- Build: add preference/rubric review data structures.
-- Write: preference export notes.
-- Check: feedback data can be traced to original samples.
+Count update weights for a 64 by 64 matrix at ranks 2 and 8.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: grader quality report.
-- Build: add adversarial cases.
-- Write: record which graders were bypassed.
-- Check: include at least 5 failure examples.
+Derive both factor gradients from an upstream matrix G. Predict the first step if only B starts at zero.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: failure taxonomy.
-- Build: label failure types.
-- Write: failure analysis table.
-- Check: failure categories should guide data improvement.
+For $W\in\mathbb R^{m\times n}$ use $W'=W+BA$ with inner dimension r. The image of BA lies in the column space of B. Trainable size is $r(m+n)$.
 
-## Day 4
+</details>
 
-- Materials: model behavior papers.
-- Build: write data improvement suggestions.
-- Write: training data implications.
-- Check: do not blame every failure on model size.
+Reading for this unit — [LoRA](https://arxiv.org/abs/2106.09685) · inspect factor initialization.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: Week 23 notes.
-- Build: finish the failure-analysis report.
-- Write: `projects/capstone-eval-feedback-pipeline/reports/failure-analysis.md` and `progress/weekly-reviews/week-23.md`.
-- Check: the report shows post-training thinking.
+Wrap one projection in your own adapter. Freeze the base and verify initial parity, frozen weights and merged inference.
+
+## Day 4 · Test a prediction
+
+Compare ranks 2 and 8 on the same supervised split at fixed update scale and steps. Record exact match and trainable count. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Explain why initializing both factors to zero stalls. Test the prediction.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

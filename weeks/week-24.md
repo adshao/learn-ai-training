@@ -1,40 +1,36 @@
-# Week 24: Capstone Serving and Benchmark
+# Week 24 · Preference optimization
 
-## Outcome
+What changes when two answers compete?
 
-Add serving, cost, and latency dimensions to the capstone so it becomes a stronger infrastructure portfolio project.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `09-post-training/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: vLLM benchmark notes.
-- Build: choose a serving benchmark workload.
-- Write: workload definition.
-- Check: workload relates to capstone eval tasks.
+Construct paired correct and corrupted reversals. Balance lengths and hold out prompts.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: vLLM, LMCache, and SGLang reports.
-- Build: run or design a serving benchmark.
-- Write: TTFT/TPOT/throughput/cost table.
-- Check: do not compare results under inconsistent conditions.
+Expand sequence log probabilities as sums over answer tokens. Derive the sign of each gradient.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: reproducibility notes.
-- Build: write the reproduce section.
-- Write: hardware, model, and environment details.
-- Check: readers can judge whether the result is reproducible.
+Let $s(y)=\log\pi(y\mid x)-\log\pi_{\rm ref}(y\mid x)$ and $m=\beta(s(y_w)-s(y_l))$. For $L=-\log\sigma(m)$ differentiation gives $\sigma(m)-1$ with respect to m.
 
-## Day 4
+</details>
 
-- Materials: system design document.
-- Build: organize the architecture diagram.
-- Write: README architecture section.
-- Check: the first screen of the capstone README clearly shows value.
+Reading for this unit — [DPO](https://arxiv.org/abs/2305.18290) · unpack the reference term in equation 7.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: Week 24 notes.
-- Build: finish the serving benchmark report.
-- Write: `projects/capstone-eval-feedback-pipeline/reports/serving-benchmark.md` and `progress/weekly-reviews/week-24.md`.
-- Check: capstone is ready for public presentation.
+Implement a stable pair loss with frozen reference. Check identical policies give log 2 and swapped pairs negate the margin.
+
+## Day 4 · Test a prediction
+
+Compare clean and randomly flipped training labels at fixed beta. Evaluate clean held-out margins and both answer log probabilities. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Demonstrate how winning probability can fall while the margin improves. State what synthetic labels cannot establish.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

@@ -1,40 +1,36 @@
-# Week 16: vLLM and PagedAttention
+# Week 16 · RMSNorm and gated MLPs
 
-## Outcome
+How do modern blocks allocate parameters?
 
-Understand the core serving ideas in vLLM: KV cache, PagedAttention, batching, and scheduling.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `07-modern-llm/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: vLLM docs overview.
-- Build: draw the vLLM serving request path.
-- Write: record the OpenAI-compatible API, engine, scheduler, and worker roles.
-- Check: explain the relationship between a serving engine and model weights.
+Calculate both normalizations on (2,2) and (1,−1) with unit gain.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: PagedAttention paper.
-- Build: draw KV cache paging and the block table.
-- Write: `progress/paper-notes/pagedattention.md`.
-- Check: explain why KV cache becomes a bottleneck.
+Derive the matched width and show what a positive rescaling does when epsilon is negligible.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: vLLM docs on automatic prefix caching and continuous batching.
-- Build: define TTFT, TPOT, and throughput.
-- Write: metrics definition table.
-- Check: distinguish latency from throughput.
+RMSNorm rescales by dividing by $\sqrt{\sum x_i^2/d+\epsilon}$ without subtracting the mean. A gated branch uses three matrices of total size $3Ch$ against $8C^2$ for the old MLP, giving $h\approx8C/3$.
 
-## Day 4
+</details>
 
-- Materials: FlashAttention paper overview.
-- Build: compare attention kernel optimization with serving memory management.
-- Write: `progress/paper-notes/flashattention.md`.
-- Check: do not confuse FlashAttention with PagedAttention.
+Reading for this unit — [RMSNorm](https://arxiv.org/abs/1910.07467) and [GLU variants](https://arxiv.org/abs/2002.05202) · identify the normalization axis and gate.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: Week 16 notes.
-- Build: finish vLLM notes.
-- Write: `projects/serving-systems-lab/reports/vllm-notes.md` and `progress/weekly-reviews/week-16.md`.
-- Check: explain vLLM from a software systems perspective.
+Implement RMSNorm and a SiLU gate times a linear branch. Check zeros and count parameters.
+
+## Day 4 · Test a prediction
+
+Train matched runs swapping only the normalization. Then isolate the gate in a separate comparison. Report loss and gradient norms. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Explain which comparison would be confounded if both changes were bundled.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

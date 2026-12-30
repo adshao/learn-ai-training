@@ -1,40 +1,36 @@
-# Week 22: Capstone Core Pipeline
+# Week 22 · Supervised fine-tuning
 
-## Outcome
+Which tokens supervise an assistant?
 
-Complete the capstone core path: task -> model output -> grader -> report.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `09-post-training/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: capstone brief.
-- Build: implement or design the task loader.
-- Write: data schema notes.
-- Check: input data can be versioned.
+Create synthetic reversal prompts and answers. Split by input and include an end marker.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: model client notes.
-- Build: implement or design a model call wrapper.
-- Write: cost and latency fields.
-- Check: error and retry behavior is clear.
+Align a shifted target mask by hand. Trace a gradient path from answer loss to a prompt embedding.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: grader lab notes.
-- Build: implement deterministic graders.
-- Write: pass/fail examples.
-- Check: graders have tests.
+For target mask m, $L=\sum_t m_t L_t/\sum_t m_t$. A masked logit has zero direct loss derivative, yet earlier prompt representations can affect later answers through attention.
 
-## Day 4
+</details>
 
-- Materials: report examples.
-- Build: generate the pipeline-v1 report.
-- Write: metrics and examples.
-- Check: the report shows model differences.
+Reading for this unit — [Post-training readings](../advanced/v1/materials/papers/post-training.md) · isolate the supervised stage of InstructGPT.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: Week 22 notes.
-- Build: finish pipeline-v1.
-- Write: `projects/capstone-eval-feedback-pipeline/reports/pipeline-v1.md` and `progress/weekly-reviews/week-22.md`.
-- Check: capstone has a runnable or reviewable main path.
+Implement answer-only loss on your decoder. Handle padding and an empty answer mask explicitly. Check direct logit gradients.
+
+## Day 4 · Test a prediction
+
+Compare full-sequence and answer-only training from the same checkpoint. Measure held-out exact match and original corpus loss. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Explain why including the first answer token needs a logit at the last prompt position.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

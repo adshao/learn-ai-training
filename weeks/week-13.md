@@ -1,40 +1,36 @@
-# Week 13: LLM-as-Judge and Grader Quality
+# Week 13 · Multi-head residual blocks
 
-## Outcome
+How does a signal cross many layers?
 
-Understand LLM-as-judge bias, variance, and adversarial risk. Build a grader quality report.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `05-transformer/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: LLM-as-judge examples and eval docs.
-- Build: add a judge grader for one task category.
-- Write: judge instruction, rubric, and output schema.
-- Check: judge output must be structured and parseable.
+Trace (B,T,C) through four heads and back. Count projection weights.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: judge bias and variance discussions.
-- Build: repeat judge calls or compare judge models on the same samples.
-- Write: disagreement report.
-- Check: record inconsistent examples, not only averages.
+Derive the residual backward rule and LayerNorm mean and variance axes.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: reward hacking examples.
-- Build: create 10 adversarial answers.
-- Write: identify which answers fooled the grader.
-- Check: grader quality must be tested with attack cases.
+For $y=x+F(N(x))$, $J_y=I+J_FJ_N$. Backward therefore includes a direct copy of the incoming gradient. This does not guarantee a stable norm.
 
-## Day 4
+</details>
 
-- Materials: failure taxonomy.
-- Build: update the taxonomy and grader layers.
-- Write: boundaries between deterministic, semantic, and human review checks.
-- Check: explain which tasks are not suitable for LLM judges.
+Reading for this unit — [Attention Is All You Need](https://arxiv.org/abs/1706.03762) · trace section 3 and identify decoder-only changes.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: Week 13 notes.
-- Build: finish the grader quality report.
-- Write: `projects/llm-eval-lab/reports/grader-quality.md` and `progress/weekly-reviews/week-13.md`.
-- Check: explain judge risk in interview style.
+Build split/merge, multi-head projection, LayerNorm and pre-norm feedforward block. Check split/merge identity and zero branches.
+
+## Day 4 · Test a prediction
+
+Toggle residual additions in a fixed random stack. Plot input gradient norms by depth for a common output probe. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Give a branch Jacobian that cancels the direct path. Explain why the experiment alone cannot establish trainability.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

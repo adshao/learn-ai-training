@@ -1,40 +1,36 @@
-# Week 26: Applications and Feedback Loop
+# Week 26 · Independent research report
 
-## Outcome
+How robust is the conclusion?
 
-Start targeted applications and iterate the portfolio from feedback.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `10-research/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: target keywords in `materials/career.md`.
-- Build: create the application tracker.
-- Write: `docs/career/application-tracker.md`.
-- Check: each role is tagged by track: evals, post-training, RL data, human data, or serving.
+Rebuild the baseline from the frozen protocol. Record environment, revision and deviations.
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: target company job descriptions.
-- Build: find 20-30 roles.
-- Write: extract 3 capability verbs from each role.
-- Check: do not apply to roles with no connection to the portfolio.
+Derive the variance of the mean under independence. Identify what shared data limits you to claiming.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: resume bullets.
-- Build: customize resume bullets for 5 roles.
-- Write: application notes.
-- Check: each rewrite connects to project evidence.
+For independent paired differences, sample variance is $s^2=\sum_i(d_i-\bar d)^2/(n-1)$ and estimated standard error is $s/\sqrt n$. Few runs give an uncertain estimate even with many tokens.
 
-## Day 4
+</details>
 
-- Materials: interview bank.
-- Build: run a system design mock interview.
-- Write: record unstable answers.
-- Check: turn weak answers into the next-stage learning plan.
+Reading for this unit — [Research protocol](../templates/experiment.md) · reuse the primary reading from your chosen week.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: all progress notes.
-- Build: summarize six-month results and the next-stage route.
-- Write: `progress/weekly-reviews/week-26.md` and `roadmap/next-stage.md`.
-- Check: the repository can continue as a long-term AI learning system.
+Run the frozen comparison on at least three independent seed pairs at toy scale. Save failures as well as successes.
+
+## Day 4 · Test a prediction
+
+Report raw pairs, mean and uncertainty. Run one separately labeled exploratory stress test on a changed assumption. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Reproduce one row from a clean start. Defend the narrowest claim, strongest alternative explanation and next falsifiable question.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).

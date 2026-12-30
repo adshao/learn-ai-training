@@ -1,40 +1,36 @@
-# Week 05: nanochat Pipeline I
+# Week 05 · Tensor backpropagation
 
-## Outcome
+Where do the batch axes go in backward?
 
-Understand the main nanochat path for tokenization, pretraining data, base training, and eval.
+[Course map](../roadmap/26-week-plan.md) · [Shared fixtures](../materials/guide.md) · Private folder `02-autograd/`
 
-## Day 1
+## Day 1 · Predict
 
-- Materials: nanochat README.
-- Build: draw the nanochat file structure.
-- Write: record differences between nanochat and nanoGPT.
-- Check: explain why nanochat is the better current mainline project.
+Label every axis for X of shape (3,2) and W of shape (2,4).
 
-## Day 2
+## Day 2 · Derive
 
-- Materials: nanochat tokenizer and data files.
-- Build: trace the tokenizer and pretraining data pipeline.
-- Write: draw the data flow.
-- Check: explain how tokenization affects training and cost.
+Expand one bias and one weight derivative by index. Include a mean loss factor exactly once.
 
-## Day 3
+<details>
+<summary>Check your reasoning after attempting the derivation</summary>
 
-- Materials: base training scripts.
-- Build: read the training entry point, config, model depth, batch size, and sequence length parameters.
-- Write: record the smallest runnable configuration and hardware limits.
-- Check: explain why model depth acts as a complexity dial.
+For $Y=XW+b$, insert $dY=dXW+XdW+db$ into $dL=\sum_{ij}G_{ij}dY_{ij}$. Collect coefficients to get $GW^T$, $X^TG$ and row sum $\sum_i G_{i:}$.
 
-## Day 4
+</details>
 
-- Materials: eval scripts and CORE metric notes.
-- Build: trace the eval call path.
-- Write: record eval metrics and the training feedback loop.
-- Check: explain why pretraining needs stable evals.
+Reading for this unit — [micrograd walkthrough](../advanced/v1/materials/courses-and-videos.md) · compare graph traversal after your implementation.
 
-## Day 5
+## Day 3 · Implement independently
 
-- Materials: scaling laws or Chinchilla in `materials/papers/foundations.md`.
-- Build: draft the pipeline I sections of `progress/project-notes/nanochat-pipeline.md`.
-- Write: `progress/paper-notes/scaling-laws.md` or `progress/paper-notes/chinchilla.md`, plus `progress/weekly-reviews/week-05.md`.
-- Check: explain compute/data/model size tradeoffs.
+Implement affine, tanh and their backward passes using arrays. Check a random directional derivative of their composition.
+
+## Day 4 · Test a prediction
+
+Duplicate the batch under sum and mean reductions. Compare parameter gradient norms. Save a [paired comparison](../templates/experiment.md).
+
+## Day 5 · Defend the result
+
+Explain the result for a bias broadcast over both batch and time. Test that shape.
+
+Pass when you can reconstruct the argument without notes, rerun the check, and answer a fresh variation of this question with evidence. Log the first unresolved step in your [private record](../progress/PROGRESS.md).
